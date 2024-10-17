@@ -2,13 +2,15 @@ package edu.bbte.idde.prim2283.model;
 
 public class Tour {
     private int id;
+    private String name;
     private String startPlace;
     private String endPlace;
     private String startTime;
     private double price;
 
-    public Tour(int id, String startPlace, String endPlace, String startTime, double price) {
+    public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price) {
         this.id = id;
+        this.name = name;
         this.startPlace = startPlace;
         this.endPlace = endPlace;
         this.startTime = startTime;
@@ -21,6 +23,14 @@ public class Tour {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getStartPlace() {
@@ -59,6 +69,7 @@ public class Tour {
     public String toString() {
         return "Tour{" +
                 "id=" + id +
+                ", name='" + name + '\'' +
                 ", startPlace='" + startPlace + '\'' +
                 ", endPlace='" + endPlace + '\'' +
                 ", startTime='" + startTime + '\'' +

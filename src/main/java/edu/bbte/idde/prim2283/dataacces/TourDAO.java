@@ -10,4 +10,5 @@ public interface TourDAO {
     void deleteTour(int id);
     Tour getTourById(int id);
     List<Tour> getAllTours();
+
 }

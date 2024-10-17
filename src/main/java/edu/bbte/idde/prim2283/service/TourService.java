@@ -7,12 +7,14 @@ import java.util.List;
 
 public class TourService {
     private TourDAO tourDAO;
+    private int id = 1;
 
     public TourService(TourDAO tourDAO) {
         this.tourDAO = tourDAO;
     }
 
     public void createTour(Tour tour) {
+        tour.setId(id++);
         tourDAO.createTour(tour);
     }
 
