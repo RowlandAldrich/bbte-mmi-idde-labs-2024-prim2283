@@ -25,6 +25,7 @@ public class TourUI extends JFrame {
 
         String[] columns = {"ID", "Tour Name", "StartPlace", "EndPlace", "StartTime", "Price"};
         tableModel = new DefaultTableModel(columns, 0);
+        tableModel.removeTableModelListener(tourTable);
         tourTable = new JTable(tableModel);
         JScrollPane scrollPane = new JScrollPane(tourTable);
 
@@ -48,6 +49,18 @@ public class TourUI extends JFrame {
         addButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 addTour();
+            }
+        });
+
+        updateButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                updateTour();
+            }
+        });
+
+        deleteButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                deleteTour();
             }
         });
 
@@ -91,20 +104,16 @@ public class TourUI extends JFrame {
         JTextField startTimeField = new JTextField();
         JTextField priceField = new JTextField();
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(5, 2));
-        panel.add(new JLabel("Tour Name:"));
-        panel.add(nameField);
-        panel.add(new JLabel("Start Place:"));
-        panel.add(startPlaceField);
-        panel.add(new JLabel("End Place:"));
-        panel.add(endPlaceField);
-        panel.add(new JLabel("Start Time:"));
-        panel.add(startTimeField);
-        panel.add(new JLabel("Price:"));
-        panel.add(priceField);
+        Object[] fields = {
+                "Tour Name:", nameField,
+                "Start Place:", startPlaceField,
+                "End Place:", endPlaceField,
+                "Start Time:", startTimeField,
+                "Price:", priceField
+        };
 
-        int result = JOptionPane.showConfirmDialog(this, panel, "Add New Tour", JOptionPane.OK_CANCEL_OPTION);
+        int result = JOptionPane.showConfirmDialog(this, fields,
+                "Add New Tour", JOptionPane.OK_CANCEL_OPTION);
 
         if (result == JOptionPane.OK_OPTION) {
             String name = nameField.getText();
@@ -118,5 +127,71 @@ public class TourUI extends JFrame {
             int id = tour.getId();
             tableModel.addRow(new Object[]{id, name, startPlace, endPlace, startTime, price});
         }
+    }
+
+    private void updateTour() {
+        int selectedRow = tourTable.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select a tour to update.", "No Selection", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        JTextField idField = new JTextField();
+        JTextField nameField = new JTextField();
+        JTextField startPlaceField = new JTextField();
+        JTextField endPlaceField = new JTextField();
+        JTextField startTimeField = new JTextField();
+        JTextField priceField = new JTextField();
+
+        Object[] fields = {
+                "Tour Name:", nameField,
+                "Start Place:", startPlaceField,
+                "End Place:", endPlaceField,
+                "Start Time:", startTimeField,
+                "Price:", priceField
+        };
+        int result = JOptionPane.showConfirmDialog(this, fields,
+                "Update Tour", JOptionPane.OK_CANCEL_OPTION);
+
+        if (result == JOptionPane.OK_OPTION) {
+            int id = (int) tableModel.getValueAt(selectedRow, 0);
+            String newName = nameField.getText();
+            String newStartPlace = startPlaceField.getText();
+            String newEndPlace = endPlaceField.getText();
+            String newStartTime = startTimeField.getText();
+            double newPrice = Double.parseDouble(priceField.getText());
+
+            Tour updatedTour = new Tour(id, newName, newStartPlace, newEndPlace, newStartTime, newPrice);
+            tourService.updateTour(updatedTour);
+            tableModel.setValueAt(newName, selectedRow, 1);
+            tableModel.setValueAt(newStartPlace, selectedRow, 2);
+            tableModel.setValueAt(newEndPlace, selectedRow, 3);
+            tableModel.setValueAt(newStartTime, selectedRow, 4);
+            tableModel.setValueAt(newPrice, selectedRow, 5);
+        }
+    }
+
+    private void deleteTour() {
+        int selectedRow = tourTable.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select a tour to delete.", "No Selection", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to delete the selected tour?", "Confirm Deletion", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            int id = (int) tableModel.getValueAt(selectedRow, 0);
+            tourService.deleteTour(id);
+            tableModel.removeRow(selectedRow);
+
+            JOptionPane.showMessageDialog(this,
+                    "Tour deleted successfully.", "Deletion Success", JOptionPane.INFORMATION_MESSAGE);
+        }
+
     }
 }
