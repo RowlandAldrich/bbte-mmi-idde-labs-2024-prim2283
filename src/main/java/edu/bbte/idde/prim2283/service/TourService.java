@@ -6,7 +6,7 @@ import edu.bbte.idde.prim2283.model.Tour;
 import java.util.List;
 
 public class TourService {
-    private TourDAO tourDAO;
+    private final TourDAO tourDAO;
     private int id = 1;
 
     public TourService(TourDAO tourDAO) {
