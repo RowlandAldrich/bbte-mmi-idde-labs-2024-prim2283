@@ -2,7 +2,7 @@ package edu.bbte.idde.prim2283.ui;
 
 import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.model.Tour;
-import edu.bbte.idde.prim2283.service.TourService;
+import edu.bbte.idde.prim2283.service.TourServiceImpl;
 import java.util.List;
 
 import javax.swing.*;
@@ -13,12 +13,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class TourUI extends JFrame {
-    private final TourService tourService;
+    private final TourServiceImpl tourServiceImpl;
     private JTable tourTable;
     private final DefaultTableModel tableModel;
 
-    public TourUI(TourService tourService) {
-        this.tourService = tourService;
+    public TourUI(TourServiceImpl tourServiceImpl) {
+        this.tourServiceImpl = tourServiceImpl;
         this.setTitle("Tour UI");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1200, 800);
@@ -156,7 +156,7 @@ public class TourUI extends JFrame {
                     return;
                 }
                 Tour tour = new Tour(0,name, startPlace, endPlace, startTime, price);
-                tourService.createTour(tour);
+                tourServiceImpl.createTour(tour);
                 int id = tour.getId();
                 tableModel.addRow(new Object[]{id, name, startPlace, endPlace, startTime, price});
             }catch(NumberFormatException e) {
@@ -225,7 +225,7 @@ public class TourUI extends JFrame {
 
             Tour updatedTour = new Tour(id, newName, newStartPlace, newEndPlace, newStartTime, newPrice);
 
-            tourService.updateTour(updatedTour);
+            tourServiceImpl.updateTour(updatedTour);
             tableModel.setValueAt(newName, selectedRow, 1);
             tableModel.setValueAt(newStartPlace, selectedRow, 2);
             tableModel.setValueAt(newEndPlace, selectedRow, 3);
@@ -248,7 +248,7 @@ public class TourUI extends JFrame {
 
         if (confirm == JOptionPane.YES_OPTION) {
             int id = (int) tableModel.getValueAt(selectedRow, 0);
-            tourService.deleteTour(id);
+            tourServiceImpl.deleteTour(id);
             tableModel.removeRow(selectedRow);
 
             JOptionPane.showMessageDialog(this,
@@ -272,7 +272,7 @@ public class TourUI extends JFrame {
                     "Confirm Deletion", JOptionPane.YES_NO_OPTION);
 
             if (confirm == JOptionPane.YES_OPTION) {
-                tourService.deleteTour(id);
+                tourServiceImpl.deleteTour(id);
 
                 for (int i = 0; i < tableModel.getRowCount(); i++) {
                     int tableId = (int) tableModel.getValueAt(i, 0);
@@ -294,7 +294,7 @@ public class TourUI extends JFrame {
 
     private void searchTours(String query){
         tableModel.setRowCount(0);
-        List<Tour> allTours = tourService.getAllTours();
+        List<Tour> allTours = tourServiceImpl.getAllTours();
 
         for (Tour tour : allTours) {
             if (tour.getName().toLowerCase().contains(query.toLowerCase())) {
