@@ -9,5 +9,5 @@ public interface TourDAO {
     void deleteTour(int id) throws TourNotFoundException;
     Tour getTourById(int id) throws TourNotFoundException;
     List<Tour> getAllTours();
-
+    int generateId();
 }

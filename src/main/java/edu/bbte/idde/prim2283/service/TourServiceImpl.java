@@ -2,19 +2,18 @@ package edu.bbte.idde.prim2283.service;
 
 import edu.bbte.idde.prim2283.dataacces.TourDAO;
 import edu.bbte.idde.prim2283.model.Tour;
+import edu.bbte.idde.prim2283.service.exceptions.TourNotFoundException;
 
 import java.util.List;
 
 public class TourServiceImpl implements TourService {
     private final TourDAO tourDAO;
-    private int id = 1;
 
     public TourServiceImpl(TourDAO tourDAO) {
         this.tourDAO = tourDAO;
     }
 
     public void createTour(Tour tour) {
-        tour.setId(id++);
         tourDAO.createTour(tour);
     }
 
@@ -30,7 +29,7 @@ public class TourServiceImpl implements TourService {
         tourDAO.updateTour(tour);
     }
 
-    public void deleteTour(int id) {
+    public void deleteTour(int id) throws TourNotFoundException {
         tourDAO.deleteTour(id);
     }
 }

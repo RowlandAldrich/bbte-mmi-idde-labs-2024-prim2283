@@ -10,10 +10,12 @@ import java.util.Map;
 
 public class TourDAOImpl implements TourDAO {
 
-    private Map<Integer, Tour> tours = new HashMap<>();
+    private final Map<Integer, Tour> tours = new HashMap<>();
+    private int nextID = 1;
 
     @Override
     public void createTour(Tour tour) {
+        tour.setId(generateId());
         tours.put(tour.getId(), tour);
     }
 
@@ -45,5 +47,10 @@ public class TourDAOImpl implements TourDAO {
     @Override
     public List<Tour> getAllTours() {
         return new ArrayList<>(tours.values());
+    }
+
+    @Override
+    public int generateId() {
+        return nextID++;
     }
 }
