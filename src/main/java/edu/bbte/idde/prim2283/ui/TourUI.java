@@ -157,7 +157,7 @@ public class TourUI extends JFrame {
                 }
                 Tour tour = new Tour(0,name, startPlace, endPlace, startTime, price);
                 tourServiceImpl.createTour(tour);
-                int id = tour.getId();
+                int id = tour.getID();
                 tableModel.addRow(new Object[]{id, name, startPlace, endPlace, startTime, price});
             }catch(NumberFormatException e) {
                 JOptionPane.showMessageDialog(this,
@@ -299,7 +299,7 @@ public class TourUI extends JFrame {
         for (Tour tour : allTours) {
             if (tour.getName().toLowerCase().contains(query.toLowerCase())) {
                 tableModel.addRow(new Object[]{
-                        tour.getId(),
+                        tour.getID(),
                         tour.getName(),
                         tour.getStartPlace(),
                         tour.getEndPlace(),

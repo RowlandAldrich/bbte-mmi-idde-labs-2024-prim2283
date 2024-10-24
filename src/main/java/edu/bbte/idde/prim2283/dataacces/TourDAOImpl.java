@@ -15,13 +15,13 @@ public class TourDAOImpl implements TourDAO {
 
     @Override
     public void createTour(Tour tour) {
-        tour.setId(generateId());
-        tours.put(tour.getId(), tour);
+        tour.setID(generateId());
+        tours.put(tour.getID(), tour);
     }
 
     @Override
     public void updateTour(Tour tour) {
-        int id = tour.getId();
+        int id = tour.getID();
         if (!tours.containsKey(id)) {
             throw new TourNotFoundException("Tour not found with ID: " + id);
         }
