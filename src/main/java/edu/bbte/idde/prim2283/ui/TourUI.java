@@ -303,15 +303,16 @@ public class TourUI extends JFrame {
     }
 
     private Tour getUpdatedTour(Tour currentTour, JTextField[] fields, int selectedRow) {
+        double newPrice = getValidatedPrice(fields[4].getText(), currentTour.getPrice());
+        if (newPrice < 0) {
+            JOptionPane.showMessageDialog(this, "Price must be positive!",
+                    "Input Error", JOptionPane.ERROR_MESSAGE);
+        }
+
         String newName = getFieldText(fields[0], currentTour.getName());
         String newStartPlace = getFieldText(fields[1], currentTour.getStartPlace());
         String newEndPlace = getFieldText(fields[2], currentTour.getEndPlace());
         String newStartTime = getFieldText(fields[3], currentTour.getStartTime());
-        double newPrice = getValidatedPrice(fields[4].getText(), currentTour.getPrice());
-
-        if (newPrice < 0) {
-            return null; // Indicate an error
-        }
 
         return new Tour((int) tableModel.getValueAt(selectedRow, 0), newName,
                 newStartPlace, newEndPlace, newStartTime, newPrice);
