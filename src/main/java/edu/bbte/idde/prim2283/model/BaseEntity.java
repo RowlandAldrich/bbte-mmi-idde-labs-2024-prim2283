@@ -1,13 +1,13 @@
 package edu.bbte.idde.prim2283.model;
 
 public abstract class BaseEntity {
-    private int ID;
+    private int id;
 
-    public int getID() {
-        return ID;
+    public int getId() {
+        return id;
     }
 
-    public void setID(int ID) {
-        this.ID = ID;
+    public void setId(int id) {
+        this.id = id;
     }
 }

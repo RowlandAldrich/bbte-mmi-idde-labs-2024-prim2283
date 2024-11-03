@@ -4,24 +4,24 @@ import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.model.Tour;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class TourDAOImpl implements TourDAO {
 
-    private final Map<Integer, Tour> tours = new HashMap<>();
+    private final Map<Integer, Tour> tours = new ConcurrentHashMap<>();
     private int nextID = 1;
 
     @Override
     public void createTour(Tour tour) {
-        tour.setID(generateId());
-        tours.put(tour.getID(), tour);
+        tour.setId(generateId());
+        tours.put(tour.getId(), tour);
     }
 
     @Override
     public void updateTour(Tour tour) {
-        int id = tour.getID();
+        int id = tour.getId();
         if (!tours.containsKey(id)) {
             throw new TourNotFoundException("Tour not found with ID: " + id);
         }

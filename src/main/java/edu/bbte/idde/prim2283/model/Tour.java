@@ -8,12 +8,26 @@ public class Tour extends BaseEntity {
     private double price;
 
     public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price) {
-        setID(id);
+        super();
+        setId(id);
         this.name = name;
         this.startPlace = startPlace;
         this.endPlace = endPlace;
         this.startTime = startTime;
         this.price = price;
+    }
+
+    public Tour(String name, String startPlace, String endPlace, String startTime, double price) {
+        super();
+        this.name = name;
+        this.startPlace = startPlace;
+        this.endPlace = endPlace;
+        this.startTime = startTime;
+        this.price = price;
+    }
+
+    public Tour() {
+        super();
     }
 
     public String getName() {
@@ -58,13 +72,20 @@ public class Tour extends BaseEntity {
 
     @Override
     public String toString() {
-        return "Tour{" +
-                "id=" + getID() +
-                ", name='" + name + '\'' +
-                ", startPlace='" + startPlace + '\'' +
-                ", endPlace='" + endPlace + '\'' +
-                ", startTime='" + startTime + '\'' +
-                ", price=" + price +
+        return "Tour{"
+                +
+                "id=" + getId()
+                +
+                ", name='" + name + '\''
+                +
+                ", startPlace='" + startPlace + '\''
+                +
+                ", endPlace='" + endPlace + '\''
+                +
+                ", startTime='" + startTime + '\''
+                +
+                ", price=" + price
+                +
                 '}';
     }
 }
