@@ -350,7 +350,7 @@ public class TourUI extends JFrame {
 
     public void loadTours() {
         List<Tour> tours = tourServiceImpl.getAllTours();
-        tableModel.setRowCount(0); // Clear the existing rows
+        tableModel.setRowCount(0);
         for (Tour tour : tours) {
             tableModel.addRow(new Object[]{tour.getId(), tour.getName(), tour.getStartPlace(),
                     tour.getEndPlace(), tour.getStartTime(), tour.getPrice()});
