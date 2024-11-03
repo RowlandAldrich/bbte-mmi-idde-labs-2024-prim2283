@@ -15,8 +15,8 @@ import java.util.Locale;
 
 public class TourUI extends JFrame {
     private final transient TourServiceImpl tourServiceImpl;
-    private final JTable tourTable;
-    private final DefaultTableModel tableModel;
+    private final transient JTable tourTable;
+    private final transient DefaultTableModel tableModel;
 
     public TourUI(TourServiceImpl tourServiceImpl) {
         super();

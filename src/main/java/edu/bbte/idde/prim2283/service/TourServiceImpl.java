@@ -7,7 +7,7 @@ import edu.bbte.idde.prim2283.service.exceptions.TourNotFoundException;
 import java.util.List;
 
 public class TourServiceImpl implements TourService {
-    private final TourDAO tourDAO;
+    private final transient TourDAO tourDAO;
 
     public TourServiceImpl(TourDAO tourDAO) {
         this.tourDAO = tourDAO;

@@ -10,8 +10,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class TourDAOImpl implements TourDAO {
 
-    private final Map<Integer, Tour> tours = new ConcurrentHashMap<>();
-    private int nextID = 1;
+    private final transient Map<Integer, Tour> tours = new ConcurrentHashMap<>();
+    private transient int nextID = 1;
 
     @Override
     public void createTour(Tour tour) {
