@@ -4,18 +4,14 @@ import edu.bbte.idde.prim2283.dataacces.TourDAO;
 
 public abstract class DAOFactory {
 
-    public static final int memory = 1;
-    public static final int jdbc = 2;
+    private static DAOFactory instance;
 
     public abstract TourDAO getTourDAO();
 
-    public static DAOFactory getDAOFactory(int factoryType) {
-        return switch (factoryType) {
-            case memory -> new InMemoryDAOFactory();
-            case jdbc -> new JdbcDAOFactory();
-            default -> throw new IllegalArgumentException("Invalid factory type");
-        };
+    public static synchronized DAOFactory getDAOFactory() {
+        if (instance == null) {
+            instance = new JdbcDAOFactory();
+        }
+        return instance;
     }
-
-
 }

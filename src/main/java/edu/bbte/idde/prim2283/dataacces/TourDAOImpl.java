@@ -2,7 +2,6 @@ package edu.bbte.idde.prim2283.dataacces;
 
 import edu.bbte.idde.prim2283.dataacces.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
-import edu.bbte.idde.prim2283.dataacces.exceptions.TourRetrievalException;
 import edu.bbte.idde.prim2283.model.Tour;
 
 import java.util.ArrayList;
@@ -52,10 +51,10 @@ public class TourDAOImpl implements TourDAO {
     }
 
     @Override
-    public List<Tour> getAllTours() throws TourRetrievalException {
+    public List<Tour> getAllTours() {
         List<Tour> allTours = new ArrayList<>(tours.values());
         if (allTours.isEmpty()) {
-            throw new TourRetrievalException("No tours found.");
+            return new ArrayList<>();
         }
         return allTours;
     }

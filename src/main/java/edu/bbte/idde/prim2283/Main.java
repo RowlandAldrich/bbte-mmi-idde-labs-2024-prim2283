@@ -7,8 +7,7 @@ import edu.bbte.idde.prim2283.ui.TourUI;
 
 public class Main {
     public static void main(String[] args) {
-        DAOFactory factory = DAOFactory.getDAOFactory(DAOFactory.jdbc);
-        TourDAO tourDAO = factory.getTourDAO();
+        TourDAO tourDAO = DAOFactory.getDAOFactory().getTourDAO();
         TourServiceImpl tourServiceImpl = new TourServiceImpl(tourDAO);
         TourUI tourUI = new TourUI(tourServiceImpl);
         tourUI.loadTours();
