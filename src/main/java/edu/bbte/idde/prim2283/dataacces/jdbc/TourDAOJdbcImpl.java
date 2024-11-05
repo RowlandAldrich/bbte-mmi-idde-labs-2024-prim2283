@@ -1,9 +1,10 @@
 package edu.bbte.idde.prim2283.dataacces.jdbc;
 
 import edu.bbte.idde.prim2283.dataacces.TourDAO;
-import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
+import edu.bbte.idde.prim2283.dataacces.exceptions.*;
 import edu.bbte.idde.prim2283.dataacces.util.DataSourceManager;
 import edu.bbte.idde.prim2283.model.Tour;
+import edu.bbte.idde.prim2283.service.exceptions.TourCreationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,7 +51,6 @@ public class TourDAOJdbcImpl implements TourDAO {
         }
     }
 
-
     @Override
     public void createTour(Tour tour) {
         String query = "INSERT INTO Tours(name, startPlace, endPlace, startTime, price) VALUES (?, ?, ?, ?, ?)";
@@ -74,6 +74,7 @@ public class TourDAOJdbcImpl implements TourDAO {
             logger.info("New tour created successfully! {}", tour);
         } catch (SQLException e) {
             logger.error("Error in creating new tour! {}", tour, e);
+            throw new TourCreationException("Error in creating new tour!", e);
         }
     }
 
@@ -101,6 +102,7 @@ public class TourDAOJdbcImpl implements TourDAO {
 
         } catch (SQLException e) {
             logger.error("Error updating tour with ID: {}", tour.getId(), e);
+            throw new UpdateTourException("Error updating tour!", e);
         }
     }
 
@@ -120,6 +122,7 @@ public class TourDAOJdbcImpl implements TourDAO {
             }
         } catch (SQLException e) {
             logger.error("Error deleting tour with ID: {}", id, e);
+            throw new DeleteTourException("Error deleting tour!", e);
         }
     }
 
@@ -133,22 +136,14 @@ public class TourDAOJdbcImpl implements TourDAO {
 
             try (ResultSet resultSet = stmt.executeQuery()) {
                 if (resultSet.next()) {
-                    Tour tour = new Tour();
-                    tour.setId(resultSet.getInt("id"));
-                    tour.setName(resultSet.getString("name"));
-                    tour.setStartPlace(resultSet.getString("startPlace"));
-                    tour.setEndPlace(resultSet.getString("endPlace"));
-                    tour.setStartTime(resultSet.getString("startTime"));
-                    tour.setPrice(resultSet.getDouble("price"));
-
-                    return tour;
+                    return getTour(resultSet);
                 } else {
                     throw new TourNotFoundException("No tour found with ID: " + id);
                 }
             }
         } catch (SQLException e) {
             logger.error("Error retrieving tour with ID: {}", id, e);
-            return null;
+            throw new TourNotFoundException("Error retrieving tour!", e);
         }
     }
 
@@ -161,20 +156,26 @@ public class TourDAOJdbcImpl implements TourDAO {
              ResultSet resultSet = stmt.executeQuery()) {
 
             while (resultSet.next()) {
-                Tour tour = new Tour();
-                tour.setId(resultSet.getInt("id"));
-                tour.setName(resultSet.getString("name"));
-                tour.setStartPlace(resultSet.getString("startPlace"));
-                tour.setEndPlace(resultSet.getString("endPlace"));
-                tour.setStartTime(resultSet.getString("startTime"));
-                tour.setPrice(resultSet.getDouble("price"));
+                Tour tour = getTour(resultSet);
 
                 tours.add(tour);
             }
         } catch (SQLException e) {
-            logger.error("Error in creating tours!", e);
+            logger.error("Error in getting all tours!", e);
+            throw new TourRetrievalException("Error in getting all tours!", e);
         }
         return tours;
+    }
+
+    private static Tour getTour(ResultSet resultSet) throws SQLException {
+        Tour tour = new Tour();
+        tour.setId(resultSet.getInt("id"));
+        tour.setName(resultSet.getString("name"));
+        tour.setStartPlace(resultSet.getString("startPlace"));
+        tour.setEndPlace(resultSet.getString("endPlace"));
+        tour.setStartTime(resultSet.getString("startTime"));
+        tour.setPrice(resultSet.getDouble("price"));
+        return tour;
     }
 
     @Override
