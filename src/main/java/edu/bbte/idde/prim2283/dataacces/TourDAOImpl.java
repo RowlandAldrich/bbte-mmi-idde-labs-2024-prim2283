@@ -1,22 +1,29 @@
 package edu.bbte.idde.prim2283.dataacces;
 
+import edu.bbte.idde.prim2283.dataacces.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
+import edu.bbte.idde.prim2283.dataacces.exceptions.TourRetrievalException;
 import edu.bbte.idde.prim2283.model.Tour;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class TourDAOImpl implements TourDAO {
 
     private final transient Map<Integer, Tour> tours = new ConcurrentHashMap<>();
-    private transient int nextID = 1;
+    private final transient AtomicInteger nextID = new AtomicInteger(1);
 
     @Override
     public void createTour(Tour tour) {
-        tour.setId(generateId());
-        tours.put(tour.getId(), tour);
+        try {
+            tour.setId(generateId());
+            tours.put(tour.getId(), tour);
+        } catch (TourCreationException e) {
+            throw new TourCreationException("Error in creating tour!", e);
+        }
     }
 
     @Override
@@ -45,12 +52,16 @@ public class TourDAOImpl implements TourDAO {
     }
 
     @Override
-    public List<Tour> getAllTours() {
-        return new ArrayList<>(tours.values());
+    public List<Tour> getAllTours() throws TourRetrievalException {
+        List<Tour> allTours = new ArrayList<>(tours.values());
+        if (allTours.isEmpty()) {
+            throw new TourRetrievalException("No tours found.");
+        }
+        return allTours;
     }
 
     @Override
     public int generateId() {
-        return nextID++;
+        return nextID.getAndIncrement();
     }
 }
