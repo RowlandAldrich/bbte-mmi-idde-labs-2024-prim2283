@@ -1,7 +1,6 @@
 package edu.bbte.idde.prim2283.model;
 
-public class Tour {
-    private int id;
+public class Tour extends BaseEntity {
     private String name;
     private String startPlace;
     private String endPlace;
@@ -9,7 +8,8 @@ public class Tour {
     private double price;
 
     public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price) {
-        this.id = id;
+        super();
+        setId(id);
         this.name = name;
         this.startPlace = startPlace;
         this.endPlace = endPlace;
@@ -17,12 +17,17 @@ public class Tour {
         this.price = price;
     }
 
-    public int getId() {
-        return id;
+    public Tour(String name, String startPlace, String endPlace, String startTime, double price) {
+        super();
+        this.name = name;
+        this.startPlace = startPlace;
+        this.endPlace = endPlace;
+        this.startTime = startTime;
+        this.price = price;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public Tour() {
+        super();
     }
 
     public String getName() {
@@ -67,13 +72,20 @@ public class Tour {
 
     @Override
     public String toString() {
-        return "Tour{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", startPlace='" + startPlace + '\'' +
-                ", endPlace='" + endPlace + '\'' +
-                ", startTime='" + startTime + '\'' +
-                ", price=" + price +
+        return "Tour{"
+                +
+                "id=" + getId()
+                +
+                ", name='" + name + '\''
+                +
+                ", startPlace='" + startPlace + '\''
+                +
+                ", endPlace='" + endPlace + '\''
+                +
+                ", startTime='" + startTime + '\''
+                +
+                ", price=" + price
+                +
                 '}';
     }
 }
