@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+    <h1>Tours</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Start Place</th>
+                <th>End Place</th>
+                <th>Start Time</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="tour : ${tours}">
+                <tr>
+                    <td th:text="${tour.name}"></td>
+                    <td th:text="${tour.startPlace}"></td>
+                    <td th:text="${tour.endPlace}"></td>
+                    <td th:text="${tour.startTime}"></td>
+                    <td th:text="${tour.price}"></td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -32,6 +32,7 @@ public final class DataSourceManager {
         config.setJdbcUrl(properties.getProperty("db.url", "jdbc:mysql://localhost:3306/idde"));
         config.setUsername(properties.getProperty("db.username", "root"));
         config.setPassword(properties.getProperty("db.password", "root"));
+        config.setDriverClassName("com.mysql.jdbc.Driver");
         config.setMaximumPoolSize(Integer.parseInt(properties.getProperty("db.maximumPoolSize", "10")));
         config.setConnectionTimeout(Long.parseLong(properties.getProperty("db.connectionTimeout", "30000")));
         config.setIdleTimeout(Long.parseLong(properties.getProperty("db.idleTimeout", "600000")));
