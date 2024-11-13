@@ -18,7 +18,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 
-
 @WebServlet("/tours")
 public class TourServlet extends HttpServlet {
     private static final Logger LOG = LoggerFactory.getLogger(TourServlet.class);
