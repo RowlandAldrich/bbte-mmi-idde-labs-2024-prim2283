@@ -1,19 +1,11 @@
 plugins {
-    id 'java'
-}
-
-group = 'org.example'
-version = 'unspecified'
-
-repositories {
-    mavenCentral()
+    id 'application'
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation project(':prim2283-backend')
 }
 
-test {
-    useJUnitPlatform()
+application {
+    mainClass = 'edu.bbte.idde.prim2283.Main'
 }

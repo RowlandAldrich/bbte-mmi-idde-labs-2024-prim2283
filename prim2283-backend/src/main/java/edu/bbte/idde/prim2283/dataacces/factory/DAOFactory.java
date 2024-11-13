@@ -10,7 +10,7 @@ public abstract class DAOFactory {
 
     public static synchronized DAOFactory getDAOFactory() {
         if (instance == null) {
-            instance = new JdbcDAOFactory();
+            instance = new InMemoryDAOFactory();
         }
         return instance;
     }
