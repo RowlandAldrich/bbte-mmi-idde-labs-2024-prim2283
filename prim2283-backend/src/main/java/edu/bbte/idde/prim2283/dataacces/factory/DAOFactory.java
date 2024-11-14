@@ -8,6 +8,7 @@ import java.util.Objects;
 public abstract class DAOFactory {
 
     private static DAOFactory instance;
+
     public abstract TourDAO getTourDAO();
 
     public static synchronized DAOFactory getDAOFactory() {
