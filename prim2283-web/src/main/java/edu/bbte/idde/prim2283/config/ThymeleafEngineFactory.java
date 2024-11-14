@@ -6,12 +6,11 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
-public class ThymeleafEngineFactory
-{
+public class ThymeleafEngineFactory {
     private static final Logger LOG = LoggerFactory.getLogger(ThymeleafEngineFactory.class);
     private static TemplateEngine instance;
 
-    public static TemplateEngine getEngine() {
+    public static synchronized TemplateEngine getEngine() {
         if (instance == null) {
             LOG.info("Building Thymeleaf renderer");
 

@@ -16,27 +16,15 @@ public final class DataSourceManager {
     private static final Logger logger = LoggerFactory.getLogger(DataSourceManager.class);
 
     static {
-        Properties properties = new Properties();
-        try (InputStream input = Thread.currentThread().getContextClassLoader()
-                        .getResourceAsStream("application.properties")) {
-            if (input == null) {
-                logger.error("application.properties file not found. Using default configuration.");
-            } else {
-                properties.load(input);
-            }
-        } catch (IOException e) {
-            logger.error("Error loading application.properties. Using default configuration.", e);
-        }
-
         HikariConfig config = new HikariConfig();
-        config.setJdbcUrl(properties.getProperty("db.url", "jdbc:mysql://localhost:3306/idde"));
-        config.setUsername(properties.getProperty("db.username", "root"));
-        config.setPassword(properties.getProperty("db.password", "root"));
-        config.setDriverClassName("com.mysql.jdbc.Driver");
-        config.setMaximumPoolSize(Integer.parseInt(properties.getProperty("db.maximumPoolSize", "10")));
-        config.setConnectionTimeout(Long.parseLong(properties.getProperty("db.connectionTimeout", "30000")));
-        config.setIdleTimeout(Long.parseLong(properties.getProperty("db.idleTimeout", "600000")));
-        config.setMaxLifetime(Long.parseLong(properties.getProperty("db.maxLifetime", "1800000")));
+        config.setJdbcUrl(PropertyProvider.getProperty("db.url"));
+        config.setUsername(PropertyProvider.getProperty("db.username"));
+        config.setPassword(PropertyProvider.getProperty("db.password"));
+        config.setDriverClassName(PropertyProvider.getProperty("db.driverClassName"));
+        config.setMaximumPoolSize(Integer.parseInt(PropertyProvider.getProperty("db.maximumPoolSize")));
+        config.setConnectionTimeout(Integer.parseInt(PropertyProvider.getProperty("db.connectionTimeout")));
+        config.setIdleTimeout(Long.parseLong(PropertyProvider.getProperty("db.idleTimeout")));
+        config.setMaxLifetime(Long.parseLong(PropertyProvider.getProperty("db.maxLifetime")));
 
         hikariDataSource = new HikariDataSource(config);
         logger.info("HikariCP DataSource initialized successfully.");
