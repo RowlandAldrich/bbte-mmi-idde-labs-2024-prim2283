@@ -20,4 +20,3 @@ subprojects {
 
     apply from: "$rootDir/lint.gradle"
 }
-
