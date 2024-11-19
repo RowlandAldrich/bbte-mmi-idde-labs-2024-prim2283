@@ -25,7 +25,7 @@ public class LoginServlet extends HttpServlet {
         if (USERNAME.equals(username) && PASSWORD.equals(password)) {
             LOG.info("{} logged in", username);
             req.getSession().setAttribute("username", username);
-            resp.sendRedirect("/prim2283-web/tourList");
+            resp.sendRedirect(req.getContextPath() + "/tourList");
             resp.getWriter().write("Login successful!");
         } else {
             LOG.info("Login failed!");

@@ -1,8 +1,6 @@
 package edu.bbte.idde.prim2283;
 
 import edu.bbte.idde.prim2283.config.ThymeleafEngineFactory;
-import edu.bbte.idde.prim2283.dataacces.TourDAO;
-import edu.bbte.idde.prim2283.dataacces.factory.DAOFactory;
 import edu.bbte.idde.prim2283.model.Tour;
 import edu.bbte.idde.prim2283.service.TourService;
 import edu.bbte.idde.prim2283.service.TourServiceImpl;
@@ -28,8 +26,7 @@ public class TemplateServlet extends HttpServlet {
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
         LOG.info("Initializing servlet!");
-        TourDAO tourDAO = DAOFactory.getDAOFactory().getTourDAO();
-        tourService = new TourServiceImpl(tourDAO);
+        tourService = new TourServiceImpl();
     }
 
     @Override

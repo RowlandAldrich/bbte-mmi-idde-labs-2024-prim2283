@@ -1,9 +1,9 @@
 package edu.bbte.idde.prim2283;
 
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import edu.bbte.idde.prim2283.dataacces.TourDAO;
 import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
-import edu.bbte.idde.prim2283.dataacces.factory.DAOFactory;
 import edu.bbte.idde.prim2283.model.Tour;
 import edu.bbte.idde.prim2283.service.TourService;
 import edu.bbte.idde.prim2283.service.TourServiceImpl;
@@ -28,8 +28,7 @@ public class TourServlet extends HttpServlet {
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
         LOG.info("Initializing servlet!");
-        TourDAO tourDAO = DAOFactory.getDAOFactory().getTourDAO();
-        tourService = new TourServiceImpl(tourDAO);
+        tourService = new TourServiceImpl();
         objectMapper = new ObjectMapper();
     }
 
@@ -53,6 +52,10 @@ public class TourServlet extends HttpServlet {
             } else {
                 objectMapper.writeValue(resp.getOutputStream(), tourService.getAllTours());
             }
+        } catch (NumberFormatException e) {
+            LOG.error("GET-Invalid ID format!");
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            resp.getWriter().println(e.getMessage());
         } catch (TourNotFoundException e) {
             LOG.error("Error while getting tour by id: {}", tourId, e);
             resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
@@ -98,11 +101,18 @@ public class TourServlet extends HttpServlet {
                 tourService.deleteTour(id);
                 LOG.info("Tour deleted successfully!");
                 resp.setStatus(HttpServletResponse.SC_NO_CONTENT);
+            } catch (NumberFormatException e) {
+                LOG.error("DELETE-Invalid ID format!");
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                resp.getWriter().println(e.getMessage());
             } catch (TourNotFoundException e) {
                 LOG.error("Tour with ID {} not found!", tourId, e);
                 resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 resp.getWriter().write("Tour with ID " + tourId + " not found!");
             }
+        } else {
+            LOG.error("DELETE-ID missing!");
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
         }
     }
 
@@ -126,11 +136,22 @@ public class TourServlet extends HttpServlet {
                 LOG.info("Tour updated successfully!");
                 resp.setStatus(HttpServletResponse.SC_NO_CONTENT);
                 objectMapper.writeValue(resp.getOutputStream(), updatedTour);
+            } catch (NumberFormatException e) {
+                LOG.error("PUT-Invalid ID format!");
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                resp.getWriter().println(e.getMessage());
             } catch (TourNotFoundException e) {
                 LOG.error("Tour with ID {} not found!", tourId, e);
                 resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 resp.getWriter().write("Tour with ID " + tourId + " not found!");
+            } catch (JsonParseException | JsonMappingException e) {
+                LOG.error("PUT-Invalid JSON format!");
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                resp.getWriter().println(e.getMessage());
             }
+        } else {
+            LOG.error("PUT-ID missing!");
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
         }
     }
 
