@@ -1,6 +1,7 @@
 package edu.bbte.idde.prim2283.service;
 
 import edu.bbte.idde.prim2283.dataacces.TourDAO;
+import edu.bbte.idde.prim2283.dataacces.factory.DAOFactory;
 import edu.bbte.idde.prim2283.model.Tour;
 import edu.bbte.idde.prim2283.service.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.service.exceptions.TourNotFoundException;
@@ -11,8 +12,8 @@ import java.util.List;
 public class TourServiceImpl implements TourService {
     private final transient TourDAO tourDAO;
 
-    public TourServiceImpl(TourDAO tourDAO) {
-        this.tourDAO = tourDAO;
+    public TourServiceImpl() {
+        this.tourDAO = DAOFactory.getDAOFactory().getTourDAO();
     }
 
     @Override

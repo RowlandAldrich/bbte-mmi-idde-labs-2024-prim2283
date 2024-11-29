@@ -1,0 +1,11 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':prim2283-backend')
+}
+
+application {
+    mainClass = 'edu.bbte.idde.prim2283.Main'
+}

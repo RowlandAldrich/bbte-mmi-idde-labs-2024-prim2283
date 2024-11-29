@@ -1,6 +1,9 @@
 package edu.bbte.idde.prim2283.dataacces.factory;
 
 import edu.bbte.idde.prim2283.dataacces.TourDAO;
+import edu.bbte.idde.prim2283.dataacces.util.PropertyProvider;
+
+import java.util.Objects;
 
 public abstract class DAOFactory {
 
@@ -10,7 +13,12 @@ public abstract class DAOFactory {
 
     public static synchronized DAOFactory getDAOFactory() {
         if (instance == null) {
-            instance = new JdbcDAOFactory();
+            String daoType = PropertyProvider.getProperty("db.type");
+            if (Objects.equals(daoType, "jdbc")) {
+                instance = new JdbcDAOFactory();
+            } else {
+                instance = new InMemoryDAOFactory();
+            }
         }
         return instance;
     }
