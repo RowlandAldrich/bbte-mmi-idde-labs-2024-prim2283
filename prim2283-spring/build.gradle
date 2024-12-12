@@ -19,6 +19,11 @@ dependencies {
     implementation group: 'org.springframework.boot', name: 'spring-boot-starter-web', version: '3.4.0'
     // https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jdbc
     implementation group: 'org.springframework.boot', name: 'spring-boot-starter-jdbc', version: '3.4.0'
+    // https://mvnrepository.com/artifact/jakarta.validation/jakarta.validation-api
+    implementation group: 'jakarta.validation', name: 'jakarta.validation-api', version: '3.1.0'
 
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    // https://mvnrepository.com/artifact/org.mapstruct/mapstruct-processor
+    implementation group: 'org.mapstruct', name: 'mapstruct-processor', version: '1.5.5.Final'
 
 }

@@ -45,13 +45,15 @@ public class TourDAOJdbcImpl implements TourDAO {
     @Override
     public void createTour(Tour tour) {
         String query = "INSERT INTO Tours(name, startPlace, endPlace, startTime, price) VALUES (?, ?, ?, ?, ?)";
-        jdbcTemplate.update(query, tour.getName(), tour.getStartPlace(), tour.getEndPlace(), tour.getStartTime(), tour.getPrice());
+        jdbcTemplate.update(query, tour.getName(), tour.getStartPlace(),
+                tour.getEndPlace(), tour.getStartTime(), tour.getPrice());
     }
 
     @Override
     public void updateTour(Tour tour) throws TourNotFoundException {
         String query = "UPDATE Tours SET name = ?, startPlace = ?, endPlace = ?, startTime = ?, price = ? WHERE id = ?";
-        int rowsAffected = jdbcTemplate.update(query, tour.getName(), tour.getStartPlace(), tour.getEndPlace(), tour.getStartTime(), tour.getPrice(), tour.getId());
+        int rowsAffected = jdbcTemplate.update(query, tour.getName(), tour.getStartPlace(),
+                tour.getEndPlace(), tour.getStartTime(), tour.getPrice(), tour.getId());
         if (rowsAffected == 0) {
             throw new TourNotFoundException("No tour found with ID: " + tour.getId());
         }
