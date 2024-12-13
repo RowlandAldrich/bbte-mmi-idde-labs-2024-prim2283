@@ -18,4 +18,6 @@ public interface TourService {
     void updateTour(Tour tour) throws TourNotFoundException;
 
     void deleteTour(int id) throws TourNotFoundException;
+
+    List<Tour> searchByName(String name) throws TourRetrievalException;
 }

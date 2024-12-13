@@ -71,13 +71,23 @@ public class TourDAOJdbcImpl implements TourDAO {
     @Override
     public Tour getTourById(int id) throws TourNotFoundException {
         String query = "SELECT * FROM Tours WHERE id = ?";
-        return jdbcTemplate.queryForObject(query, getRowMapper(), id);
+        try {
+            return jdbcTemplate.queryForObject(query, getRowMapper(), id);
+        } catch (org.springframework.dao.EmptyResultDataAccessException e) {
+            throw new TourNotFoundException("No tour found with ID: " + id);
+        }
     }
 
     @Override
     public List<Tour> getAllTours() {
         String query = "SELECT * FROM Tours";
         return jdbcTemplate.query(query, getRowMapper());
+    }
+
+    @Override
+    public List<Tour> searchByName(String name) {
+        String query = "SELECT * FROM Tours WHERE name LIKE ?";
+        return jdbcTemplate.query(query, getRowMapper(), "%" + name + "%");
     }
 
     private RowMapper<Tour> getRowMapper() {

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -62,6 +63,18 @@ public class TourDAOImpl implements TourDAO {
             return new ArrayList<>();
         }
         return allTours;
+    }
+
+    @Override
+    public List<Tour> searchByName(String name) {
+        List<Tour> matchingTours = new ArrayList<>();
+        for (Tour tour : tours.values()) {
+            if (tour.getName() != null && tour.getName().toLowerCase(Locale.ROOT)
+                    .contains(name.toLowerCase(Locale.ROOT))) {
+                matchingTours.add(tour);
+            }
+        }
+        return matchingTours;
     }
 
     @Override

@@ -1,7 +1,8 @@
 package edu.bbte.idde.prim2283.web.controller;
 
 import edu.bbte.idde.prim2283.service.TourService;
-import edu.bbte.idde.prim2283.web.dto.TourDTO;
+import edu.bbte.idde.prim2283.web.dto.TourInDTO;
+import edu.bbte.idde.prim2283.web.dto.TourOutDTO;
 import edu.bbte.idde.prim2283.web.mapper.TourMapper;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,26 +23,26 @@ public class TourController {
     }
 
     @GetMapping
-    public List<TourDTO> getAllTours() {
+    public List<TourOutDTO> getAllTours() {
         return tourMapper.modelsToDTO(tourService.getAllTours());
     }
 
     @GetMapping("/{id}")
-    public TourDTO getTourById(@PathVariable int id) {
+    public TourOutDTO getTourById(@PathVariable int id) {
         return tourMapper.toDto(tourService.getTourById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public TourDTO createTour(@RequestBody @Valid TourDTO tourDTO) {
-        var tour = tourMapper.toModel(tourDTO);
+    public TourOutDTO createTour(@RequestBody @Valid TourInDTO tourInDTO) {
+        var tour = tourMapper.toModel(tourInDTO);
         tourService.createTour(tour);
         return tourMapper.toDto(tour);
     }
 
     @PutMapping("/{id}")
-    public TourDTO updateTour(@PathVariable int id, @RequestBody @Valid TourDTO tourDTO) {
-        var tour = tourMapper.toModel(tourDTO);
+    public TourOutDTO updateTour(@PathVariable int id, @RequestBody @Valid TourInDTO tourInDTO) {
+        var tour = tourMapper.toModel(tourInDTO);
         tour.setId(id);
         tourService.updateTour(tour);
         return tourMapper.toDto(tour);
@@ -53,9 +54,8 @@ public class TourController {
         tourService.deleteTour(id);
     }
 
-    /*
     @GetMapping("/search")
-    public List<TourDTO> searchTour(@RequestParam String query) {
-        return tourMapper.modelsToDTO(tourService.searchTours(query));
-    } */
+    public List<TourOutDTO> searchTour(@RequestParam String name) {
+        return tourMapper.modelsToDTO(tourService.searchByName(name));
+    }
 }

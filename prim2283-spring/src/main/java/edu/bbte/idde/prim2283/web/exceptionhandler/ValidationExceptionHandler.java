@@ -1,7 +1,7 @@
 package edu.bbte.idde.prim2283.web.exceptionhandler;
 
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -13,15 +13,27 @@ import java.util.concurrent.ConcurrentHashMap;
 @RestControllerAdvice
 public class ValidationExceptionHandler {
 
+    @ExceptionHandler(ConstraintViolationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ValidationErrorResponse handleConstraintViolation(ConstraintViolationException e) {
+        Map<String, String> fieldErrors = new ConcurrentHashMap<>();
+        e.getConstraintViolations().forEach(violation -> {
+            String fieldName = violation.getPropertyPath().toString();
+            String message = violation.getMessage();
+            fieldErrors.put(fieldName, message);
+        });
+        return new ValidationErrorResponse("Validation failed", fieldErrors);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> handleValidationExceptions(MethodArgumentNotValidException ex) {
-        Map<String, String> errors = new ConcurrentHashMap<>();
-        ex.getBindingResult().getAllErrors().forEach(error -> {
-            String fieldName = ((FieldError) error).getField();
-            String errorMessage = error.getDefaultMessage();
-            errors.put(fieldName, errorMessage);
+    public ValidationErrorResponse handleMethodArgumentNotValid(MethodArgumentNotValidException e) {
+        Map<String, String> fieldErrors = new ConcurrentHashMap<>();
+        e.getBindingResult().getFieldErrors().forEach(error -> {
+            String fieldName = error.getField();
+            String message = error.getDefaultMessage();
+            fieldErrors.put(fieldName, message);
         });
-        return errors;
+        return new ValidationErrorResponse("Validation failed", fieldErrors);
     }
 }

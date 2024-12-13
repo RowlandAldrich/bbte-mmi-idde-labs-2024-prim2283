@@ -20,5 +20,7 @@ public interface TourDAO {
 
     List<Tour> getAllTours() throws TourRetrievalException;
 
+    List<Tour> searchByName(String name) throws TourRetrievalException;
+
     int generateId();
 }

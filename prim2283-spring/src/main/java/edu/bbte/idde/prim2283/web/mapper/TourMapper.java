@@ -1,7 +1,8 @@
 package edu.bbte.idde.prim2283.web.mapper;
 
 import edu.bbte.idde.prim2283.model.Tour;
-import edu.bbte.idde.prim2283.web.dto.TourDTO;
+import edu.bbte.idde.prim2283.web.dto.TourInDTO;
+import edu.bbte.idde.prim2283.web.dto.TourOutDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -10,13 +11,13 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public abstract class TourMapper {
 
-    public abstract TourDTO toDto(Tour tour);
+    public abstract TourOutDTO toDto(Tour tour);
     
     @Mapping(target = "id", ignore = true)
-    public abstract Tour toModel(TourDTO tourDTO);
+    public abstract Tour toModel(TourInDTO tourInDTO);
 
     @Mapping(target = "id", ignore = true)
-    public abstract List<TourDTO> modelsToDTO(List<Tour> models);
+    public abstract List<TourOutDTO> modelsToDTO(List<Tour> tours);
 
-    public abstract List<Tour> dtosToModels(List<TourDTO> dtos);
+    public abstract List<Tour> dtosToModels(List<TourInDTO> tourInDTOs);
 }
