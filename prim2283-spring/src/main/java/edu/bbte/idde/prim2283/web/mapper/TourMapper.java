@@ -11,7 +11,12 @@ import java.util.List;
 public abstract class TourMapper {
 
     public abstract TourDTO toDto(Tour tour);
+    
+    @Mapping(target = "id", ignore = true)
     public abstract Tour toModel(TourDTO tourDTO);
+
+    @Mapping(target = "id", ignore = true)
     public abstract List<TourDTO> modelsToDTO(List<Tour> models);
+
     public abstract List<Tour> dtosToModels(List<TourDTO> dtos);
 }

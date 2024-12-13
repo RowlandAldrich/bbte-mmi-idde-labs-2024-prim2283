@@ -14,6 +14,7 @@ public class Tour extends BaseEntity {
     private String startTime;
     private double price;
 
+
     public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price) {
         super();
         setId(id);

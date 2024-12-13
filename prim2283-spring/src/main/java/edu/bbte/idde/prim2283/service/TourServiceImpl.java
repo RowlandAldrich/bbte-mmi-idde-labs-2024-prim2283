@@ -2,7 +2,6 @@ package edu.bbte.idde.prim2283.service;
 
 
 import edu.bbte.idde.prim2283.dataaccess.TourDAO;
-import edu.bbte.idde.prim2283.dataaccess.memory.TourDAOImpl;
 import edu.bbte.idde.prim2283.model.Tour;
 import edu.bbte.idde.prim2283.service.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.service.exceptions.TourNotFoundException;
