@@ -2,3 +2,5 @@ rootProject.name = 'prim2283-idde'
 include ':prim2283-backend'
 include ':prim2283-desktop'
 include ':prim2283-web'
+include 'prim2283-spring'
+
