@@ -1,8 +1,8 @@
 package edu.bbte.idde.prim2283.web.mapper;
 
 import edu.bbte.idde.prim2283.model.Tour;
-import edu.bbte.idde.prim2283.web.dto.TourInDTO;
-import edu.bbte.idde.prim2283.web.dto.TourOutDTO;
+import edu.bbte.idde.prim2283.web.indto.TourInDTO;
+import edu.bbte.idde.prim2283.web.outdto.TourOutDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

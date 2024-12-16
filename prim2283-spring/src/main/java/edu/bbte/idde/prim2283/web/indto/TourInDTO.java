@@ -1,4 +1,4 @@
-package edu.bbte.idde.prim2283.web.dto;
+package edu.bbte.idde.prim2283.web.indto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
