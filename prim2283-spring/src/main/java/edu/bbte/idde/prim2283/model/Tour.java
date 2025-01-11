@@ -1,46 +1,36 @@
 package edu.bbte.idde.prim2283.model;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
+import java.util.ArrayList;
+import java.util.List;
+
+@EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
+@NoArgsConstructor
+@Data
+@Entity
+@Table(name = "tours")
 public class Tour extends BaseEntity {
+    @Column(name = "name")
     private String name;
+
+    @Column(name = "startPlace")
     private String startPlace;
+
+    @Column(name = "endPlace")
     private String endPlace;
+
+    @Column(name = "startTime")
     private String startTime;
+
+    @Column(name = "price")
     private double price;
 
-
-    public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price) {
-        super();
-        setId(id);
-        this.name = name;
-        this.startPlace = startPlace;
-        this.endPlace = endPlace;
-        this.startTime = startTime;
-        this.price = price;
-    }
-
-    @Override
-    public String toString() {
-        return "Tour{"
-                +
-                "id=" + getId()
-                +
-                ", name='" + name + '\''
-                +
-                ", startPlace='" + startPlace + '\''
-                +
-                ", endPlace='" + endPlace + '\''
-                +
-                ", startTime='" + startTime + '\''
-                +
-                ", price=" + price
-                +
-                '}';
-    }
+    @OneToMany(mappedBy = "tour", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Participant> participants = new ArrayList<>();
 }

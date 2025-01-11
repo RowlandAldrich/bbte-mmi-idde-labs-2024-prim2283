@@ -3,7 +3,9 @@ package edu.bbte.idde.prim2283.dataaccess.memory;
 import edu.bbte.idde.prim2283.dataaccess.TourDAO;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourNotFoundException;
+import edu.bbte.idde.prim2283.model.Participant;
 import edu.bbte.idde.prim2283.model.Tour;
+import edu.bbte.idde.prim2283.service.exceptions.TourRetrievalException;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
@@ -75,6 +77,21 @@ public class TourDAOImpl implements TourDAO {
             }
         }
         return matchingTours;
+    }
+
+    @Override
+    public List<Participant> getParticipantsByTourId(int tourId) throws TourRetrievalException {
+        return List.of();
+    }
+
+    @Override
+    public Participant addParticipantToTour(int tourId, Participant participant) {
+        return null;
+    }
+
+    @Override
+    public void removeParticipantFromTour(int tourId, int participantId) {
+
     }
 
     @Override
