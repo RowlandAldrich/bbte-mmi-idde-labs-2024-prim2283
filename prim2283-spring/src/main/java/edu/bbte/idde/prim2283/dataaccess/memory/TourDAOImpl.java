@@ -1,7 +1,6 @@
 package edu.bbte.idde.prim2283.dataaccess.memory;
 
 import edu.bbte.idde.prim2283.dataaccess.TourDAO;
-import edu.bbte.idde.prim2283.dataaccess.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.model.Participant;
 import edu.bbte.idde.prim2283.model.Tour;
@@ -17,29 +16,27 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Repository
-@Profile("in-memory")
+@Profile("memory")
 public class TourDAOImpl implements TourDAO {
 
     private final transient Map<Integer, Tour> tours = new ConcurrentHashMap<>();
+    private final transient Map<Integer, List<Participant>> participants = new ConcurrentHashMap<>();
     private final transient AtomicInteger nextID = new AtomicInteger(1);
+    private final transient AtomicInteger participantID = new AtomicInteger(1);
 
     @Override
     public void createTour(Tour tour) {
-        try {
-            tour.setId(generateId());
-            tours.put(tour.getId(), tour);
-        } catch (TourCreationException e) {
-            throw new TourCreationException("Error in creating tour!", e);
-        }
+        tour.setId(generateId());
+        tours.put(tour.getId(), tour);
+        participants.put(tour.getId(), new ArrayList<>()); // Üres lista a résztvevők számára
     }
 
     @Override
     public void updateTour(Tour tour) {
-        int id = tour.getId();
-        if (!tours.containsKey(id)) {
-            throw new TourNotFoundException("Tour not found with ID: " + id);
+        if (!tours.containsKey(tour.getId())) {
+            throw new TourNotFoundException("Tour not found with ID: " + tour.getId());
         }
-        tours.put(id, tour);
+        tours.put(tour.getId(), tour);
     }
 
     @Override
@@ -48,6 +45,7 @@ public class TourDAOImpl implements TourDAO {
             throw new TourNotFoundException("Tour not found with ID: " + id);
         }
         tours.remove(id);
+        participants.remove(id);
     }
 
     @Override
@@ -60,11 +58,7 @@ public class TourDAOImpl implements TourDAO {
 
     @Override
     public List<Tour> getAllTours() {
-        List<Tour> allTours = new ArrayList<>(tours.values());
-        if (allTours.isEmpty()) {
-            return new ArrayList<>();
-        }
-        return allTours;
+        return new ArrayList<>(tours.values());
     }
 
     @Override
@@ -80,18 +74,30 @@ public class TourDAOImpl implements TourDAO {
     }
 
     @Override
-    public List<Participant> getParticipantsByTourId(int tourId) throws TourRetrievalException {
-        return List.of();
+    public List<Participant> getParticipantsByTourId(int tourId) {
+        if (!participants.containsKey(tourId)) {
+            throw new TourRetrievalException("No participants found for tour ID: " + tourId);
+        }
+        return new ArrayList<>(participants.get(tourId));
     }
 
     @Override
     public Participant addParticipantToTour(int tourId, Participant participant) {
-        return null;
+        if (!tours.containsKey(tourId)) {
+            throw new TourNotFoundException("Tour not found with ID: " + tourId);
+        }
+        participant.setId(participantID.getAndIncrement());
+        participants.get(tourId).add(participant);
+        return participant;
     }
 
     @Override
     public void removeParticipantFromTour(int tourId, int participantId) {
-
+        if (!participants.containsKey(tourId)) {
+            throw new TourRetrievalException("No participants found for tour ID: " + tourId);
+        }
+        List<Participant> tourParticipants = participants.get(tourId);
+        tourParticipants.removeIf(participant -> participant.getId() == participantId);
     }
 
     @Override

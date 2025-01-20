@@ -1,5 +1,6 @@
 package edu.bbte.idde.prim2283.service;
 
+import edu.bbte.idde.prim2283.dataaccess.ParticipantRepository;
 import edu.bbte.idde.prim2283.dataaccess.TourRepository;
 import edu.bbte.idde.prim2283.model.Participant;
 import edu.bbte.idde.prim2283.model.Tour;
@@ -13,11 +14,14 @@ import java.util.List;
 @Service
 @Profile("jpa")
 public class TourServiceJpaImpl implements TourService {
+
     private final TourRepository tourRepository;
+    private final ParticipantRepository participantRepository;
 
     @Autowired
-    public TourServiceJpaImpl(TourRepository tourRepository) {
+    public TourServiceJpaImpl(TourRepository tourRepository, ParticipantRepository participantRepository) {
         this.tourRepository = tourRepository;
+        this.participantRepository = participantRepository;
     }
 
     @Override
@@ -70,22 +74,23 @@ public class TourServiceJpaImpl implements TourService {
                 .orElseThrow(() -> new TourRetrievalException("Tour not found with ID: " + tourId));
         participant.setTour(tour);
 
-        tour.getParticipants().add(participant);
+        Participant savedParticipant = participantRepository.save(participant);
+
+        tour.getParticipants().add(savedParticipant);
         tourRepository.save(tour);
-        return participant;
+
+        return savedParticipant;
     }
 
     @Override
     public void removeParticipantFromTour(int tourId, int participantId) {
-        Tour tour = tourRepository.findById(tourId)
-                .orElseThrow(() -> new TourRetrievalException("Tour not found with ID: " + tourId));
-
-        Participant participantToRemove = tour.getParticipants().stream()
-                .filter(participant -> participant.getId() == participantId)
-                .findFirst()
+        Participant participant = participantRepository.findById(participantId)
                 .orElseThrow(() -> new TourRetrievalException("Participant not found with ID: " + participantId));
 
-        tour.getParticipants().remove(participantToRemove);
-        tourRepository.save(tour);
+        if (participant.getTour() == null || participant.getTour().getId() != tourId) {
+            throw new TourRetrievalException("Participant does not belong to the specified tour.");
+        }
+
+        participantRepository.deleteById(participantId);
     }
 }

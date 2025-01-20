@@ -1,6 +1,7 @@
 package edu.bbte.idde.prim2283.dataaccess.jdbc;
 
 import edu.bbte.idde.prim2283.dataaccess.TourDAO;
+import edu.bbte.idde.prim2283.dataaccess.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.model.Participant;
 import edu.bbte.idde.prim2283.model.Tour;
@@ -12,6 +13,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 
 @Repository
@@ -65,8 +70,27 @@ public class TourDAOJdbcImpl implements TourDAO {
     @Override
     public void createTour(Tour tour) {
         String query = "INSERT INTO Tours(name, startPlace, endPlace, startTime, price) VALUES (?, ?, ?, ?, ?)";
-        jdbcTemplate.update(query, tour.getName(), tour.getStartPlace(),
-                tour.getEndPlace(), tour.getStartTime(), tour.getPrice());
+
+        try (Connection connection = jdbcTemplate.getDataSource().getConnection();
+             PreparedStatement ps = connection.prepareStatement(query, new String[]{"id"})) {
+
+            ps.setString(1, tour.getName());
+            ps.setString(2, tour.getStartPlace());
+            ps.setString(3, tour.getEndPlace());
+            ps.setString(4, tour.getStartTime());
+            ps.setDouble(5, tour.getPrice());
+            ps.executeUpdate();
+
+            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    tour.setId(generatedKeys.getInt(1));
+                }
+            } catch (TourCreationException | SQLException e) {
+                logger.error("Failed!");
+            }
+        } catch (TourCreationException | SQLException e) {
+            logger.error("Failed to create tour", e);
+        }
     }
 
     @Override
@@ -119,7 +143,23 @@ public class TourDAOJdbcImpl implements TourDAO {
     @Override
     public Participant addParticipantToTour(int tourId, Participant participant) {
         String query = "INSERT INTO Participants(participantName, age, tourId) VALUES (?, ?, ?)";
-        jdbcTemplate.update(query, participant.getParticipantName(), participant.getAge(), tourId);
+
+        try (Connection connection = jdbcTemplate.getDataSource().getConnection();
+             PreparedStatement ps = connection.prepareStatement(query, new String[]{"id"})) {
+
+            ps.setString(1, participant.getParticipantName());
+            ps.setInt(2, participant.getAge());
+            ps.setInt(3, tourId);
+            ps.executeUpdate();
+
+            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    participant.setId(generatedKeys.getInt(1));
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Failed to add participant to tour with ID: " + tourId, e);
+        }
 
         Tour tour = new Tour();
         tour.setId(tourId);

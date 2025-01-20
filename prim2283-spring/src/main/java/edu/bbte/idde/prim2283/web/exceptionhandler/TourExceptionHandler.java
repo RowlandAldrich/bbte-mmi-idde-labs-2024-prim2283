@@ -27,4 +27,10 @@ public class TourExceptionHandler {
     public ErrorResponse handleTourRetrievalException(TourRetrievalException e) {
         return new ErrorResponse(e.getMessage());
     }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ErrorResponse handleGenericException(Exception e) {
+        return new ErrorResponse(e.getMessage());
+    }
 }
