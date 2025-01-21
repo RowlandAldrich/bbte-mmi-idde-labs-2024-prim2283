@@ -1,4 +1,4 @@
-package edu.bbte.idde.prim2283.web.dto;
+package edu.bbte.idde.prim2283.web.indto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -11,20 +11,12 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class TourInDTO implements Serializable {
+public class ParticipantInDTO implements Serializable {
 
     @NotNull
-    private String name;
+    private String participantName;
 
     @NotNull
-    private String startPlace;
-
-    @NotNull
-    private String endPlace;
-
-    @NotNull
-    private String startTime;
-
     @Positive
-    private double price;
+    private int age;
 }

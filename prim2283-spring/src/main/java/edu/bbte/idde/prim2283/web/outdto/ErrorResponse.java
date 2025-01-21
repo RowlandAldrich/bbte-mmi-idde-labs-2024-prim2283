@@ -1,4 +1,4 @@
-package edu.bbte.idde.prim2283.web.exceptionhandler;
+package edu.bbte.idde.prim2283.web.outdto;
 
 import lombok.Data;
 
@@ -6,7 +6,7 @@ import lombok.Data;
 public class ErrorResponse {
     private final String message;
 
-    ErrorResponse(String message) {
+    public ErrorResponse(String message) {
         this.message = message;
     }
 }

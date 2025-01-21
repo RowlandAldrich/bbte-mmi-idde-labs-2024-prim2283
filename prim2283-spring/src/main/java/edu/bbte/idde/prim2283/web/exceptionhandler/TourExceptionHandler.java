@@ -3,6 +3,7 @@ package edu.bbte.idde.prim2283.web.exceptionhandler;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourRetrievalException;
+import edu.bbte.idde.prim2283.web.outdto.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +25,12 @@ public class TourExceptionHandler {
     @ExceptionHandler(TourRetrievalException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleTourRetrievalException(TourRetrievalException e) {
+        return new ErrorResponse(e.getMessage());
+    }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ErrorResponse handleGenericException(Exception e) {
         return new ErrorResponse(e.getMessage());
     }
 }

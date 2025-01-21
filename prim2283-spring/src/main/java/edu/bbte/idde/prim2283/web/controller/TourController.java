@@ -1,8 +1,8 @@
 package edu.bbte.idde.prim2283.web.controller;
 
 import edu.bbte.idde.prim2283.service.TourService;
-import edu.bbte.idde.prim2283.web.dto.TourInDTO;
-import edu.bbte.idde.prim2283.web.dto.TourOutDTO;
+import edu.bbte.idde.prim2283.web.indto.TourInDTO;
+import edu.bbte.idde.prim2283.web.outdto.TourOutDTO;
 import edu.bbte.idde.prim2283.web.mapper.TourMapper;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -23,7 +23,10 @@ public class TourController {
     }
 
     @GetMapping
-    public List<TourOutDTO> getAllTours() {
+    public List<TourOutDTO> getAllTours(@RequestParam(required = false) String name) {
+        if (name != null && !name.isEmpty()) {
+            return tourMapper.modelsToDTO(tourService.searchByName(name));
+        }
         return tourMapper.modelsToDTO(tourService.getAllTours());
     }
 
@@ -52,10 +55,5 @@ public class TourController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteTour(@PathVariable int id) {
         tourService.deleteTour(id);
-    }
-
-    @GetMapping("/search")
-    public List<TourOutDTO> searchTour(@RequestParam String name) {
-        return tourMapper.modelsToDTO(tourService.searchByName(name));
     }
 }

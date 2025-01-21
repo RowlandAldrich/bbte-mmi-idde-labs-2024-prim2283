@@ -1,5 +1,6 @@
 package edu.bbte.idde.prim2283.web.exceptionhandler;
 
+import edu.bbte.idde.prim2283.web.outdto.ValidationErrorResponse;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;

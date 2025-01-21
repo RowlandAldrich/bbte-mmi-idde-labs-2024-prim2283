@@ -1,4 +1,4 @@
-package edu.bbte.idde.prim2283.web.dto;
+package edu.bbte.idde.prim2283.web.outdto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
