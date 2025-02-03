@@ -1,5 +1,6 @@
 package edu.bbte.idde.prim2283.web.controller;
 
+import edu.bbte.idde.prim2283.dataaccess.exceptions.MissingTokenException;
 import edu.bbte.idde.prim2283.service.TourService;
 import edu.bbte.idde.prim2283.web.indto.TourInDTO;
 import edu.bbte.idde.prim2283.web.outdto.TourOutDTO;
@@ -23,7 +24,12 @@ public class TourController {
     }
 
     @GetMapping
-    public List<TourOutDTO> getAllTours(@RequestParam(required = false) String name) {
+    public List<TourOutDTO> getAllTours(@RequestParam(required = false) String name, @RequestHeader String token) {
+
+        if (token == null) {
+            return (List<TourOutDTO>) new MissingTokenException("Missing token!");
+        }
+
         if (name != null && !name.isEmpty()) {
             return tourMapper.modelsToDTO(tourService.searchByName(name));
         }

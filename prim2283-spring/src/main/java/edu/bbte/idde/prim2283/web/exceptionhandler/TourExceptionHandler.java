@@ -1,10 +1,12 @@
 package edu.bbte.idde.prim2283.web.exceptionhandler;
 
+import edu.bbte.idde.prim2283.dataaccess.exceptions.MissingTokenException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourCreationException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.dataaccess.exceptions.TourRetrievalException;
 import edu.bbte.idde.prim2283.web.outdto.ErrorResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
@@ -31,6 +33,13 @@ public class TourExceptionHandler {
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleGenericException(Exception e) {
+        return new ErrorResponse(e.getMessage());
+    }
+
+
+    @ExceptionHandler(MissingTokenException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorResponse handleMissingTokenException(MissingTokenException e) {
         return new ErrorResponse(e.getMessage());
     }
 }

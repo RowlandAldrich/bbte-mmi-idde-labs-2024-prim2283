@@ -32,7 +32,9 @@ public class TourDAOJdbcImpl implements TourDAO {
                 +
                 "startTime VARCHAR(255), "
                 +
-                "price DOUBLE"
+                "price DOUBLE,"
+                +
+                "lastUpdatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,"
                 +
                 ")";
 
@@ -53,7 +55,7 @@ public class TourDAOJdbcImpl implements TourDAO {
 
     @Override
     public void createTour(Tour tour) {
-        String query = "INSERT INTO Tours(name, startPlace, endPlace, startTime, price) VALUES (?, ?, ?, ?, ?)";
+        String query = "INSERT INTO Tours(name, startPlace, endPlace, startTime, price, lastUpdatedAt) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DataSourceManager.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
@@ -62,6 +64,7 @@ public class TourDAOJdbcImpl implements TourDAO {
             stmt.setString(3, tour.getEndPlace());
             stmt.setString(4, tour.getStartTime());
             stmt.setDouble(5, tour.getPrice());
+            stmt.setDate(6, new Date(System.currentTimeMillis()));
 
             int affectedRows = stmt.executeUpdate();
             if (affectedRows > 0) {
@@ -80,7 +83,7 @@ public class TourDAOJdbcImpl implements TourDAO {
 
     @Override
     public void updateTour(Tour tour) throws TourNotFoundException {
-        String query = "UPDATE Tours SET name = ?, startPlace = ?, endPlace = ?, startTime = ?, price = ? WHERE id = ?";
+        String query = "UPDATE Tours SET name = ?, startPlace = ?, endPlace = ?, startTime = ?, price = ?, lastUpdatedAt = ? WHERE id = ?";
 
         try (Connection conn = DataSourceManager.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -91,6 +94,7 @@ public class TourDAOJdbcImpl implements TourDAO {
             stmt.setString(4, tour.getStartTime());
             stmt.setDouble(5, tour.getPrice());
             stmt.setInt(6, tour.getId());
+            stmt.setDate(7, new Date(System.currentTimeMillis()));
 
             int rowsAffected = stmt.executeUpdate();
 
@@ -175,6 +179,7 @@ public class TourDAOJdbcImpl implements TourDAO {
         tour.setEndPlace(resultSet.getString("endPlace"));
         tour.setStartTime(resultSet.getString("startTime"));
         tour.setPrice(resultSet.getDouble("price"));
+        tour.setLastUpdatedAt(resultSet.getTimestamp("lastUpdatedAt"));
         return tour;
     }
 

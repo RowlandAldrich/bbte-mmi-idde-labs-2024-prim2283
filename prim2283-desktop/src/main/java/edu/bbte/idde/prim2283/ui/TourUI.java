@@ -3,6 +3,9 @@ package edu.bbte.idde.prim2283.ui;
 import edu.bbte.idde.prim2283.dataacces.exceptions.TourNotFoundException;
 import edu.bbte.idde.prim2283.model.Tour;
 import edu.bbte.idde.prim2283.service.TourServiceImpl;
+
+import java.sql.Date;
+import java.sql.Timestamp;
 import java.util.List;
 
 import javax.swing.*;
@@ -27,7 +30,7 @@ public class TourUI extends JFrame {
         setLocation(225, 75);
         setLayout(new BorderLayout());
 
-        String[] columns = {"ID", "Tour Name", "StartPlace", "EndPlace", "StartTime", "Price"};
+        String[] columns = {"ID", "Tour Name", "StartPlace", "EndPlace", "StartTime", "Price", "lastUpdatedAt"};
         tableModel = new DefaultTableModel(columns, 0);
         tourTable = new JTable(tableModel);
         JScrollPane scrollPane = new JScrollPane(tourTable);
@@ -131,7 +134,7 @@ public class TourUI extends JFrame {
             "Start Place:", startPlaceField,
             "End Place:", endPlaceField,
             "Start Time:", startTimeField,
-            "Price:", priceField
+            "Price:", priceField,
         };
 
         int result = JOptionPane.showConfirmDialog(this, fields,
@@ -157,7 +160,7 @@ public class TourUI extends JFrame {
                             "Price must be positive!", "Input Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
-                Tour tour = new Tour(name, startPlace, endPlace, startTime, price);
+                Tour tour = new Tour(name, startPlace, endPlace, startTime, price, new Timestamp(System.currentTimeMillis()));
                 tourServiceImpl.createTour(tour);
                 int id = tour.getId();
                 tableModel.addRow(new Object[]{id, name, startPlace, endPlace, startTime, price});
@@ -276,7 +279,8 @@ public class TourUI extends JFrame {
         String endPlace = (String) tableModel.getValueAt(selectedRow, 3);
         String startTime = (String) tableModel.getValueAt(selectedRow, 4);
         double price = (double) tableModel.getValueAt(selectedRow, 5);
-        return new Tour(id, name, startPlace, endPlace, startTime, price);
+        Timestamp dt = (Timestamp) tableModel.getValueAt(selectedRow,6);
+        return new Tour(id, name, startPlace, endPlace, startTime, price, dt);
     }
 
     private String getFieldText(JTextField field, String defaultValue) {
@@ -315,7 +319,7 @@ public class TourUI extends JFrame {
         String newStartTime = getFieldText(fields[3], currentTour.getStartTime());
 
         return new Tour((int) tableModel.getValueAt(selectedRow, 0), newName,
-                newStartPlace, newEndPlace, newStartTime, newPrice);
+                newStartPlace, newEndPlace, newStartTime, newPrice, new Timestamp(System.currentTimeMillis()));
     }
 
     private JTextField[] createInputFields(Tour currentTour) {
@@ -324,7 +328,7 @@ public class TourUI extends JFrame {
             new JTextField(currentTour.getStartPlace()),
             new JTextField(currentTour.getEndPlace()),
             new JTextField(currentTour.getStartTime()),
-            new JTextField(String.valueOf(currentTour.getPrice()))
+            new JTextField(String.valueOf(currentTour.getPrice())),
         };
     }
 
@@ -346,6 +350,8 @@ public class TourUI extends JFrame {
         tableModel.setValueAt(updatedTour.getEndPlace(), selectedRow, 3);
         tableModel.setValueAt(updatedTour.getStartTime(), selectedRow, 4);
         tableModel.setValueAt(updatedTour.getPrice(), selectedRow, 5);
+        tableModel.setValueAt(updatedTour.getId(), selectedRow, 6);
+        tableModel.setValueAt(updatedTour.getName(), selectedRow, 7);
     }
 
     public void loadTours() {
@@ -353,7 +359,7 @@ public class TourUI extends JFrame {
         tableModel.setRowCount(0);
         for (Tour tour : tours) {
             tableModel.addRow(new Object[]{tour.getId(), tour.getName(), tour.getStartPlace(),
-                    tour.getEndPlace(), tour.getStartTime(), tour.getPrice()});
+                    tour.getEndPlace(), tour.getStartTime(), tour.getPrice(), tour.getLastUpdatedAt()});
         }
     }
 }
