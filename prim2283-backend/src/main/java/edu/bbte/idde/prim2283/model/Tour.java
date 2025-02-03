@@ -1,13 +1,17 @@
 package edu.bbte.idde.prim2283.model;
 
+import java.sql.Date;
+import java.sql.Timestamp;
+
 public class Tour extends BaseEntity {
     private String name;
     private String startPlace;
     private String endPlace;
     private String startTime;
     private double price;
+    private Timestamp lastUpdatedAt;
 
-    public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price) {
+    public Tour(int id, String name, String startPlace, String endPlace, String startTime, double price, Timestamp lastUpdatedAt) {
         super();
         setId(id);
         this.name = name;
@@ -15,15 +19,17 @@ public class Tour extends BaseEntity {
         this.endPlace = endPlace;
         this.startTime = startTime;
         this.price = price;
+        this.lastUpdatedAt = lastUpdatedAt;
     }
 
-    public Tour(String name, String startPlace, String endPlace, String startTime, double price) {
+    public Tour(String name, String startPlace, String endPlace, String startTime, double price, Timestamp lastUpdatedAt) {
         super();
         this.name = name;
         this.startPlace = startPlace;
         this.endPlace = endPlace;
         this.startTime = startTime;
         this.price = price;
+        this.lastUpdatedAt = lastUpdatedAt;
     }
 
     public Tour() {
@@ -68,6 +74,14 @@ public class Tour extends BaseEntity {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public Timestamp getLastUpdatedAt() {
+        return lastUpdatedAt;
+    }
+
+    public void setLastUpdatedAt(Timestamp lastUpdatedAt) {
+        this.lastUpdatedAt = lastUpdatedAt;
     }
 
     @Override
